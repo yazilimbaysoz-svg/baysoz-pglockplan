@@ -1,0 +1,39 @@
+# Baysöz Labs <baysozlabs@proton.me> | baysoz-pglockplan CI
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e
+        with:
+          enable-cache: true
+      - name: Set up Python 3.13
+        run: uv python install 3.13
+      - name: Exact quality gates
+        run: |
+          uv venv
+          uv pip install -e .
+          uv pip install pytest
+          uv run pytest -q
+          ruff check --select E,F,W,S,B .
+          semgrep --config p/default --error .
+      - name: Verify attribution and version
+        run: |
+          uv run pglockplan --version | grep -F "Baysöz Labs <baysozlabs@proton.me>"
+          uv run pglockplan --help | grep -F "Baysöz Labs <baysozlabs@proton.me>"
+      - name: Gate example fixtures
+        run: |
+          uv run pglockplan examples/002_safe.sql --catalog examples/catalog_safe.json --project baysoz-orders-safe --format sarif --output safe.sarif
+          uv run pglockplan examples/001_unsafe.sql --catalog examples/catalog.json --project baysoz-orders --format sarif --output unsafe.sarif --fail-on never

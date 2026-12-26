@@ -1,0 +1,30 @@
+{
+  "attribution": "Baysöz Labs <baysozlabs@proton.me>",
+  "default_lock_timeout_ms": 0,
+  "default_statement_timeout_ms": 0,
+  "idle_in_transaction_limit_s": 30.0,
+  "tables": {
+    "public.orders": {
+      "rows": 48000000,
+      "size_bytes": 19600000000,
+      "columns": {
+        "status": "varchar(20)",
+        "total_cents": "bigint",
+        "notes": "text"
+      },
+      "indexes": [
+        {"name": "idx_orders_status", "valid": false}
+      ],
+      "constraints": []
+    }
+  },
+  "sessions": [
+    {
+      "session_id": "reporting-etl-17",
+      "lock_mode": "ROW EXCLUSIVE",
+      "relation": "public.orders",
+      "age_seconds": 42,
+      "idle_in_transaction": true
+    }
+  ]
+}

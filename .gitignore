@@ -1,0 +1,13 @@
+# Baysöz Labs <baysozlabs@proton.me> | baysoz-pglockplan
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.semgrep/
+.mypy_cache/
+.coverage
+build/
+dist/
+*.sarif

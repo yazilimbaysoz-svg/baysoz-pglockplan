@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-pglockplan"
+version = "1.0.0"
+description = "Offline PostgreSQL DDL lock-queue simulator, expand/contract release planner and deterministic SARIF CI gate — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Baysöz Labs <baysozlabs@proton.me>", email = "baysozlabs@proton.me" }
+]
+keywords = [
+  "postgresql",
+  "migrations",
+  "lock-timeout",
+  "zero-downtime",
+  "sarif",
+  "devops-platform",
+  "baysöz-labs",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Database",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-pglockplan"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-pglockplan"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-pglockplan/issues"
+
+[project.scripts]
+pglockplan = "baysoz_pglockplan.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_pglockplan"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
